@@ -1,0 +1,21 @@
+# 모두 제외한 뒤, 시연에 필요한 것만 올리기
+/*
+
+!/.gitignore
+!/README.md
+!/index.html
+!/topic.html
+!/app/
+!/talk/
+!/eval/
+/eval/*
+!/eval/score.html
+
+# 위 폴더 안에서도 올리지 않을 것
+.env
+.cred
+*.mp4
+bak/
+github-publish/
+*.mov
+.DS_Store

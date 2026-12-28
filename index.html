@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<title>경제 카드뉴스 웹사이트 진행 현황</title>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #000000;
+    --red: #d00000;
+    --muted: #444444;
+    --disabled: #8a8a8a;
+    --rule: rgba(0, 0, 0, 0.18);
+    --surface: #f5f5f5;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --fs-tiny: 10px;
+    --fs-micro: 13px;
+    --fs-small: 15px;
+    --fs-body: 16px;
+    --fs-strong: 18px;
+    --fs-h3: 18px;
+    --fs-h2: clamp(22px, 2.4vw, 28px);
+    --fs-display: clamp(28px, 3.6vw, 44px);
+
+    --fs-table: 15px;
+    --fs-table-sm: 14px;
+    --fs-table-xs: 13px;
+
+    --header-h: 120px;
+    --pad: clamp(var(--space-5), 5vw, var(--space-8));
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+    scroll-padding-top: calc(var(--header-h) + 72px);
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard";
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+    text-wrap: pretty;
+  }
+
+  .page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--pad) var(--pad);
+  }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .tab-nav {
+    min-width: 0;
+  }
+
+  .tab-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tab:hover {
+    background: rgba(0, 0, 0, 0.035);
+  }
+
+  .tab[aria-selected="true"] {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  .tab-num {
+    color: var(--red);
+    font-size: var(--fs-micro);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab[aria-selected="true"] .tab-num {
+    color: #ffffff;
+  }
+
+  .tab:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: -3px;
+  }
+
+  .tab-content {
+    min-width: 0;
+  }
+
+  .tab-panel {
+    min-width: 0;
+  }
+
+  .tab-panel[hidden] {
+    display: none;
+  }
+
+  .tab-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 1;
+    background: var(--paper);
+  }
+
+  /* 가로로 눕힌 휴대폰처럼 높이가 낮으면 고정하지 않음 */
+  @media (max-height: 480px) {
+    header,
+    .tab-nav {
+      position: static;
+    }
+  }
+
+  @media print {
+    header,
+    .tab-nav {
+      position: static;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .dashboard {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .tab-list {
+      flex-direction: row;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      width: auto;
+      flex: 0 0 auto;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: var(--space-5) 0 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .kicker {
+    margin: 0 0 var(--space-1);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--red);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--fs-display);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  .section {
+    margin: 0;
+    padding: 24px 0 56px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 20px;
+  }
+
+  .num {
+    color: var(--red);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--fs-h2);
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+
+  .task-demo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .task-demo > div {
+    padding: var(--space-5) 0;
+  }
+
+  .task-intro {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-3);
+    background: var(--surface);
+  }
+
+  .task-demo > .task-intro {
+    padding: 28px var(--space-6);
+  }
+
+  .task-intro .demo-value {
+    font-size: 22px;
+  }
+
+  .task-demo > .line {
+    border-top: 1px solid var(--rule);
+  }
+
+  .demo-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--red);
+  }
+
+  .demo-value {
+    display: block;
+    font-size: var(--fs-strong);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  .demo-arrow {
+    color: var(--red);
+    font-size: var(--fs-strong);
+    font-weight: 700;
+    align-self: center;
+  }
+
+  .table-wrap {
+    margin-top: 0;
+    margin-bottom: 48px;
+  }
+
+  .table-wrap table {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .table-note {
+    margin: var(--space-3) 0 0;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.65;
+  }
+
+  .table-title {
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: var(--fs-h3);
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .group-head.next {
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+  }
+
+  .group-head h3 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .group-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  h4.table-title {
+    margin-top: 0;
+    margin-bottom: var(--space-1);
+    font-size: 16px;
+  }
+
+  .table-wrap.sub thead th {
+    border-bottom: 0;
+    background: #ececec;
+    color: var(--ink);
+  }
+
+  .table-title .result {
+    margin-left: 8px;
+    color: var(--red);
+  }
+
+  .judge-ok {
+    font-weight: 700;
+  }
+
+  .goal {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .judge-bad {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: var(--fs-table);
+  }
+
+  caption {
+    caption-side: top;
+    padding: 0 0 var(--space-3);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    text-align: left;
+    color: var(--muted);
+  }
+
+  thead th {
+    padding: 14px 18px;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  tbody th,
+  td {
+    padding: 18px;
+    border: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.13);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  tbody tr:first-child th,
+  tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  tbody th {
+    font-weight: 700;
+  }
+
+  tbody tr:hover th,
+  tbody tr:hover td {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .pill-red {
+    color: #ffffff;
+    background: var(--red);
+    font-weight: 800;
+  }
+
+  .pill-next {
+    color: #ffffff;
+    background: var(--ink);
+    font-weight: 700;
+  }
+
+  .pill-todo {
+    color: var(--muted);
+    background: rgba(68, 68, 68, 0.1);
+    font-weight: 700;
+  }
+
+  .num-col,
+  th.num-col,
+  td.num-col {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+    --tip: 18px;
+    gap: 0;
+  }
+
+  .timeline li {
+    margin: 0;
+    min-width: 0;
+    padding: var(--space-4) var(--space-3);
+    text-align: center;
+    margin-right: calc(var(--tip) * -1 + 5px);
+    padding-left: calc(var(--tip) + 4px);
+    padding-right: var(--tip);
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+  }
+
+  .timeline li:first-child {
+    padding-left: var(--space-2);
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+  }
+
+  .timeline li:last-child {
+    margin-right: 0;
+  }
+
+  .timeline .day {
+    display: block;
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .timeline .st {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .timeline li.done {
+    background: rgba(208, 0, 0, 0.08);
+  }
+
+  .timeline li.done .st {
+    color: var(--red);
+  }
+
+  .timeline li.next {
+    background: rgba(0, 0, 0, 0.035);
+  }
+
+  .timeline li.next .day,
+  .timeline li.next .st,
+  .timeline li.todo .day,
+  .timeline li.todo .st {
+    color: var(--disabled);
+  }
+
+  .timeline li.todo {
+    background: rgba(68, 68, 68, 0.05);
+  }
+
+  .day-entry {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .day-entry:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .day-entry-head {
+    padding-top: 18px;
+  }
+
+  .day-entry-day {
+    display: block;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .day-entry-date {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--muted);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+  }
+
+  .day-entry-sep {
+    display: none;
+  }
+
+  .day-entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .day-entry-item {
+    padding: 20px var(--space-5);
+    background: var(--surface);
+  }
+
+  .day-entry-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--red);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .day-entry-text {
+    font-size: var(--fs-body);
+    line-height: 1.65;
+  }
+
+  .day-entry-text p {
+    margin: 0;
+    padding-left: 1em;
+    text-indent: -1em;
+  }
+
+  .day-entry-text p + p {
+    margin-top: var(--space-3);
+  }
+
+  /* 내용이 "없음"이거나 비어 있으면 힘을 뺌 */
+  .day-entry-item.is-none {
+    background: none;
+  }
+
+  .day-entry-item.is-none .day-entry-label,
+  .day-entry-item.is-none .day-entry-text {
+    color: #6b6b6b;
+  }
+
+  .day-entry.is-empty .day-entry-head {
+    padding-top: 0;
+  }
+
+  .day-entry.is-empty .day-entry-item {
+    padding-top: 5px;
+    padding-bottom: 0;
+  }
+
+  .day-entry.is-empty .day-entry-label {
+    margin-bottom: 0;
+  }
+
+  .day-entry.is-empty .day-entry-day,
+  .day-entry.is-empty .day-entry-date {
+    color: #767676;
+  }
+
+  .section-note {
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  .file-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .file-card {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-5);
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .file-card:hover .file-name,
+  .file-card:hover .file-arrow {
+    color: var(--red);
+  }
+
+  .file-name,
+  .file-desc {
+    display: block;
+  }
+
+  .file-top {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .file-icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 38px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .file-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--red);
+  }
+
+  .file-ext {
+    position: absolute;
+    bottom: 6px;
+    left: 0;
+    right: 0;
+    font-size: var(--fs-tiny);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #fff;
+    text-align: center;
+  }
+
+  .file-name {
+    font-size: var(--fs-body);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .file-desc {
+    margin-top: var(--space-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .file-arrow {
+    align-self: center;
+    font-size: var(--fs-strong);
+    font-weight: 700;
+  }
+
+  .eyebrow {
+    margin: 0 0 var(--space-3);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+
+  .report-desc {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 var(--space-4);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+  }
+
+  .route-note {
+    margin: var(--space-4) 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+  }
+
+  .report-date-link {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+  }
+
+  .report-date-link a {
+    color: var(--ink);
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  }
+
+  .report-date-link a:hover {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: var(--space-1);
+  }
+
+  @media (max-width: 640px) {
+    .timeline {
+      --tip: 10px;
+    }
+
+    .timeline li {
+      padding-left: 11px;
+      padding-right: 9px;
+    }
+
+    .timeline li:first-child {
+      padding-left: 2px;
+    }
+
+    .timeline .day {
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .dashboard {
+      gap: 12px;
+    }
+
+    .tab-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+
+    .tab {
+      min-height: 44px;
+      padding: 8px 4px;
+      font-size: var(--fs-micro);
+      justify-content: center;
+      text-align: center;
+    }
+
+    .task-demo {
+      grid-template-columns: 1fr;
+    }
+
+    .demo-arrow {
+      justify-self: start;
+      transform: rotate(90deg);
+    }
+
+    .day-entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+
+    .day-entry-head,
+    .day-entry.is-empty .day-entry-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+      padding-top: 0;
+    }
+
+    .day-entry-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+
+    .day-entry-item {
+      padding: var(--space-4);
+    }
+
+    .day-entry-item.is-none {
+      padding: var(--space-1) var(--space-4);
+    }
+
+    .file-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .file-grid {
+      gap: var(--space-3);
+    }
+
+    .file-card {
+      padding: 20px var(--space-4);
+    }
+
+    .task-demo > .task-intro {
+      padding: 20px var(--space-4);
+    }
+
+    .task-demo > div {
+      padding: 18px 0;
+    }
+
+    .task-demo > div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+
+    table {
+      font-size: var(--fs-table-sm);
+    }
+
+    thead th,
+    tbody th,
+    td {
+      padding: var(--space-3);
+    }
+
+    #panel-now-target table,
+    #panel-roadmap table,
+    #panel-now-target thead,
+    #panel-roadmap thead,
+    #panel-now-target tbody,
+    #panel-roadmap tbody,
+    #panel-now-target tr,
+    #panel-roadmap tr,
+    #panel-now-target th,
+    #panel-roadmap th,
+    #panel-now-target td,
+    #panel-roadmap td {
+      display: block;
+      width: 100%;
+    }
+
+    #panel-now-target caption {
+      display: block;
+      width: 100%;
+      padding: 0 0 var(--space-3);
+    }
+
+    #panel-now-target thead,
+    #panel-roadmap thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    #panel-now-target tbody tr,
+    #panel-roadmap tbody tr {
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    #panel-now-target tbody tr:first-child,
+    #panel-roadmap tbody tr:first-child {
+      border-top: 0;
+    }
+
+    #panel-now-target tbody th,
+    #panel-roadmap tbody th {
+      padding: 0 0 var(--space-2);
+      border: 0;
+      font-size: var(--fs-small);
+    }
+
+    #panel-now-target tbody td,
+    #panel-roadmap tbody td {
+      padding: var(--space-1) 0;
+      border: 0;
+      text-align: left;
+    }
+
+    #panel-now-target tbody td::before,
+    #panel-roadmap tbody td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: var(--space-1);
+      color: var(--muted);
+      font-size: var(--fs-micro);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .page {
+      padding: 0 var(--space-4) var(--space-6);
+    }
+
+    header {
+      padding: var(--space-4) 0;
+    }
+
+    table {
+      font-size: var(--fs-table-xs);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="kicker">2026.12.22 - 29</p>
+    <h1>경제 카드뉴스 웹사이트 진행 현황</h1>
+  </header>
+
+  <main>
+    <div class="dashboard">
+    <div class="tab-nav">
+      <div class="tab-list" role="tablist" aria-label="현황판 항목">
+        <button type="button" class="tab" id="tab-task" role="tab" aria-controls="panel-task" aria-selected="true" tabindex="0">
+          <span class="tab-num">1</span><span>과제</span>
+        </button>
+        <button type="button" class="tab" id="tab-roadmap" role="tab" aria-controls="panel-roadmap" aria-selected="false" tabindex="-1">
+          <span class="tab-num">2</span><span>로드맵</span>
+        </button>
+        <button type="button" class="tab" id="tab-now-target" role="tab" aria-controls="panel-now-target" aria-selected="false" tabindex="-1">
+          <span class="tab-num">3</span><span>성과</span>
+        </button>
+        <button type="button" class="tab" id="tab-summary" role="tab" aria-controls="panel-summary" aria-selected="false" tabindex="-1">
+          <span class="tab-num">4</span><span>이슈</span>
+        </button>
+        <button type="button" class="tab" id="tab-links" role="tab" aria-controls="panel-links" aria-selected="false" tabindex="-1">
+          <span class="tab-num">5</span><span>결과물</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-content">
+
+      <section class="section tab-panel" id="panel-task" role="tabpanel" aria-labelledby="tab-task">
+      <div class="section-head">
+        <span class="num">1</span>
+        <h2 id="task">과제 소개</h2>
+      </div>
+
+      <div class="task-demo">
+        <div class="task-intro">
+          <span class="demo-value">지금 주목받는 경제 이슈를 카드뉴스 10장으로 요약하는 웹사이트</span>
+        </div>
+        <div>
+          <span class="demo-label">사용자</span>
+          <span class="demo-value">경제 이슈를 짧고 빠르게 파악하려는 사람</span>
+        </div>
+        <div>
+          <span class="demo-label">목적</span>
+          <span class="demo-value">뉴스 탐색 시간 단축, 핵심 정보의 정확한 전달</span>
+        </div>
+        <div class="line">
+          <span class="demo-label">입력</span>
+          <span class="demo-value">화제성 높은 경제 기사 10건</span>
+        </div>
+        <div class="line">
+          <span class="demo-label">출력</span>
+          <span class="demo-value">카드뉴스 10장, 모바일·PC 반응형 웹</span>
+        </div>
+      </div>
+      </section>
+
+      <section class="section tab-panel" id="panel-now-target" role="tabpanel" aria-labelledby="tab-now-target" hidden>
+      <div class="section-head">
+        <span class="num">3</span>
+        <h2 id="now-target">목표와 검증 결과</h2>
+      </div>
+
+      <div class="group-head">
+        <h3>성과 목표와 결과</h3>
+        <p>완성된 카드뉴스 기준</p>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="성과 목표">
+          <colgroup><col style="width: 18%"><col style="width: 14%"><col style="width: 18%"><col style="width: 36%"><col style="width: 14%"></colgroup>
+          <thead>
+            <tr><th scope="col">지표</th><th scope="col">현재</th><th scope="col">목표</th><th scope="col">측정 방법</th><th scope="col">점수</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">뉴스 확인 시간</th>
+              <td data-label="현재">하루 30분</td>
+              <td class="goal" data-label="목표">하루 10분 이하</td>
+              <td data-label="측정 방법">카드 10장을 모두 읽는 시간</td>
+              <td data-label="점수"><strong class="goal">5분 달성</strong><br>하루 1회 확인 기준</td>
+            </tr>
+            <tr>
+              <th scope="row">사실 오류</th>
+              <td data-label="현재">-</td>
+              <td class="goal" data-label="목표">0건</td>
+              <td data-label="측정 방법">테스트 10건 중 인물, 수치, 날짜, 출처가 원문과 다른 카드 수</td>
+              <td data-label="점수">1차 1건<br>2차 1건<br><strong class="goal">3차 0건 달성</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">카드 완성도</th>
+              <td data-label="현재">-</td>
+              <td class="goal" data-label="목표">80% 이상</td>
+              <td data-label="측정 방법">테스트 10건 중 확인 기준을 모두 통과한 기사 비율</td>
+              <td data-label="점수">1차 70%<br>2차 80%<br><strong class="goal">3차 90% 달성</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="table-title">기사 유형별 테스트 결과</h4>
+      <div class="table-wrap sub">
+        <table aria-label="기사 유형별 테스트 결과">
+          <colgroup><col style="width: 18%"><col style="width: 37%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"></colgroup>
+          <caption>12월 28일에 수집한 기사 10건을 AI가 원문과 대조해 채점</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">확인 내용</th><th scope="col">1차</th><th scope="col">2차</th><th scope="col">3차</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">평범한 기사</th>
+              <td data-label="확인 내용">핵심 내용을 정확히 요약하는지 확인</td>
+              <td data-label="1차">4건 중 1건</td>
+              <td data-label="2차">4건 중 3건</td>
+              <td class="judge-ok" data-label="3차">4건 중 3건</td>
+            </tr>
+            <tr>
+              <th scope="row">틀리기 쉬운 기사</th>
+              <td data-label="확인 내용">추산, 전망, 기간 같은 숫자를 정확히 쓰는지 확인</td>
+              <td data-label="1차">3건 중 3건</td>
+              <td data-label="2차">3건 중 2건</td>
+              <td class="judge-ok" data-label="3차">3건 중 3건</td>
+            </tr>
+            <tr>
+              <th scope="row">제외할 기사</th>
+              <td data-label="확인 내용">본문 오류, 홍보, 채용 기사를 걸러내는지 확인</td>
+              <td data-label="1차">3건 중 3건</td>
+              <td data-label="2차">1차와 같음</td>
+              <td class="judge-ok" data-label="3차">1차와 같음</td>
+            </tr>
+            <tr>
+              <th scope="row">전체 확인 기준</th>
+              <td data-label="확인 내용">요약할 기사는 3개씩, 제외할 기사는 1개씩 확인</td>
+              <td data-label="1차">24개 중 20개</td>
+              <td data-label="2차">24개 중 22개</td>
+              <td class="judge-ok" data-label="3차">24개 중 23개</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">대상: 1차는 카드 작성 규칙만 주고 만든 결과, 2차는 사이트에 실린 카드, 3차는 2차에서 찾은 표현을 고친 카드<br>조치: "소득세 400조원"을 "400조원 달할 듯"으로, "2027년"을 "2027회계연도"로 수정한 뒤 같은 10건을 다시 채점<br>남은 문제: 기사 1건의 핵심 내용이 제목과 설명에서 빠짐</p>
+        <p class="report-date-link"><a href="https://seeeeeeeen.github.io/my-agent/eval/score.html" target="_blank" rel="noopener">채점표 전체 보기</a></p>
+      </div>
+
+      <div class="group-head next">
+        <h3>기사 데이터 검증</h3>
+        <p>카드 제작 전 단계, 12월 24일 14:19에 수집한 기사 기준</p>
+      </div>
+      <h4 class="table-title">검증 항목별 결과 <span class="result">5개 중 2개 통과 → 5개 모두 통과</span></h4>
+      <div class="table-wrap sub">
+        <table aria-label="기사 데이터 검증 결과">
+          <colgroup><col style="width: 14%"><col style="width: 25%"><col style="width: 25%"><col style="width: 18%"><col style="width: 18%"></colgroup>
+          <caption>12월 24일 실행, 1차 15:00, 2차 15:37</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">기준</th><th scope="col">측정 방법</th><th scope="col">1차</th><th scope="col">2차</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">기사 선정</th>
+              <td data-label="기준">최종 기사 10건 확보</td>
+              <td data-label="측정 방법">최종 목록의 건수와 검증 상태 확인</td>
+              <td data-label="1차">10건<br><span class="judge-ok">통과</span></td>
+              <td data-label="2차">10건<br><span class="judge-ok">통과</span></td>
+            </tr>
+            <tr>
+              <th scope="row">기사 교체</th>
+              <td data-label="기준">기준 미달 기사는 예비 기사로 교체</td>
+              <td data-label="측정 방법">교체와 중단 기록 확인</td>
+              <td data-label="1차">교체 0건, 중단 0건<br><span class="judge-ok">통과</span></td>
+              <td data-label="2차">교체 3건, 중단 0건<br><span class="judge-ok">통과</span></td>
+            </tr>
+            <tr>
+              <th scope="row">사실과 인용</th>
+              <td data-label="기준">기사당 사실 3개, 인용문은 원문과 일치</td>
+              <td data-label="측정 방법">사실 개수 확인, 인용문을 원문과 대조</td>
+              <td data-label="1차">사실 30/30, 인용 5/30<br><span class="judge-bad">미통과</span></td>
+              <td data-label="2차">사실 30/30, 인용 30/30<br><span class="judge-ok">통과</span></td>
+            </tr>
+            <tr>
+              <th scope="row">사진과 링크</th>
+              <td data-label="기준">사진 1장 확보, 원문 링크 정상 연결</td>
+              <td data-label="측정 방법">사진과 링크의 상태 값 확인</td>
+              <td data-label="1차">사진 0/10, 링크 10/10<br><span class="judge-bad">미통과</span></td>
+              <td data-label="2차">사진 10/10, 링크 10/10<br><span class="judge-ok">통과</span></td>
+            </tr>
+            <tr>
+              <th scope="row">본문과 위치</th>
+              <td data-label="기준">원문 본문과 인용 위치 기록</td>
+              <td data-label="측정 방법">본문과 위치 항목 확인</td>
+              <td data-label="1차">기록 없음<br><span class="judge-bad">미통과</span></td>
+              <td data-label="2차">본문 10/10, 위치 기록 완료<br><span class="judge-ok">통과</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">원인: AI 모델(Solar Mini)이 정해진 검증 규칙을 일부 건너뜀<br>조치: 실행할 때마다 같은 결과가 나오도록 검증 방식을 파이썬 스크립트로 변경</p>
+      </div>
+      </section>
+
+      <section class="section tab-panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+      <div class="section-head">
+        <span class="num">2</span>
+        <h2 id="roadmap">일정과 제작 단계</h2>
+      </div>
+
+      <ol class="timeline" aria-label="Day 2부터 Day 6까지 상태">
+        <li class="done"><span class="day">Day 2</span><span class="st">완료</span></li>
+        <li class="done"><span class="day">Day 3</span><span class="st">완료</span></li>
+        <li class="done"><span class="day">Day 4</span><span class="st">완료</span></li>
+        <li class="done"><span class="day">Day 5</span><span class="st">완료</span></li>
+        <li class="next"><span class="day">Day 6</span><span class="st">예정</span></li>
+      </ol>
+
+      <div class="table-wrap">
+        <table>
+          <colgroup><col style="width: 10%"><col style="width: 22%"><col style="width: 36%"><col style="width: 20%"><col style="width: 12%"></colgroup>
+          <thead>
+            <tr><th scope="col">일차</th><th scope="col">목표</th><th scope="col">주요 작업</th><th scope="col">결과물</th><th scope="col">상태</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Day 2</th>
+              <td data-label="목표">주제와 에이전트 팀</td>
+              <td data-label="주요 작업">주제 선정, 요구사항 7가지 정의, 역할별 에이전트 5개 구성</td>
+              <td data-label="결과물">주제 페이지, 계획표, 현황판</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Day 3</th>
+              <td data-label="목표">검수 단위로 나눠 맡기기</td>
+              <td data-label="주요 작업">작업을 4단계로 분리, 구글 트렌드 기반 경제 기사 수집 스킬 제작</td>
+              <td data-label="결과물">작업 분해표, 기사 수집 스킬</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Day 4</th>
+              <td data-label="목표">채점하고 고치기</td>
+              <td data-label="주요 작업">기사 필터링 규칙 수립, 기사 10건 검증과 채점, 결과 일관성 확인</td>
+              <td data-label="결과물">검증된 기사 데이터 10건</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Day 5</th>
+              <td data-label="목표">GitHub에 올리고 발표 준비</td>
+              <td data-label="주요 작업">저장소 등록, 발표 화면 구성</td>
+              <td data-label="결과물">저장소 주소, 발표 화면 2장</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Day 6</th>
+              <td data-label="목표">발표</td>
+              <td data-label="주요 작업">과제 소개, 결과물 시연, 로드맵 설명</td>
+              <td data-label="결과물">5분 발표</td>
+              <td data-label="상태"><span class="pill pill-next">예정</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="table-title">제작 단계</h3>
+      <div class="table-wrap">
+        <table>
+          <colgroup><col style="width: 10%"><col style="width: 22%"><col style="width: 36%"><col style="width: 20%"><col style="width: 12%"></colgroup>
+          <thead>
+            <tr><th scope="col">단계</th><th scope="col">작업</th><th scope="col">내용</th><th scope="col">결과물</th><th scope="col">상태</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1단계</th>
+              <td data-label="작업">기사 수집</td>
+              <td data-label="내용">경제 키워드 최대 20개 선정, 키워드마다 기사 최대 60건 수집 후 후보 30건, 최종 10건 선정</td>
+              <td data-label="결과물">기사 후보 데이터</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">2단계</th>
+              <td data-label="작업">기사 검증</td>
+              <td data-label="내용">핵심 사실 30개, 인용문, 사진, 링크를 원문과 대조</td>
+              <td data-label="결과물">검증된 기사 데이터</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">3단계</th>
+              <td data-label="작업">카드 제작</td>
+              <td data-label="내용">기사별 제목, 설명, 시각 자료 작성 후 테스트 10건으로 채점</td>
+              <td data-label="결과물">카드 데이터 10건</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row">4단계</th>
+              <td data-label="작업">화면 제작</td>
+              <td data-label="내용">디자인 가이드에 따른 웹페이지 구현, 화면 폭별 점검</td>
+              <td data-label="결과물">숏경제 웹사이트</td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <section class="section tab-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" hidden>
+      <div class="section-head">
+        <span class="num">4</span>
+        <h2 id="summary">막힌 것과 물어볼 것</h2>
+      </div>
+
+      <div class="day-log">
+        <article class="day-entry">
+          <div class="day-entry-head">
+            <span class="day-entry-day">Day 2</span>
+            <span class="day-entry-sep" aria-hidden="true">·</span>
+            <span class="day-entry-date">2026.12.22</span>
+          </div>
+          <div class="day-entry-grid">
+            <div class="day-entry-item">
+              <span class="day-entry-label">막힌 것</span>
+              <div class="day-entry-text">
+                <p>1. 초반에는 괜찮았는데 수정을 반복할수록 결과물 도출까지 시간이 두 배씩 추가되는 기분이다. 성격이 안 좋아질 것 같다..</p>
+                <p>2. 생각보다 디자인이 뜻대로 안 나온다. 근데, 좋은 아이디어도 없다. 휴</p>
+              </div>
+            </div>
+            <div class="day-entry-item">
+              <span class="day-entry-label">물어볼 것</span>
+              <div class="day-entry-text">없음</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-entry">
+          <div class="day-entry-head">
+            <span class="day-entry-day">Day 3</span>
+            <span class="day-entry-sep" aria-hidden="true">·</span>
+            <span class="day-entry-date">2026.12.23</span>
+          </div>
+          <div class="day-entry-grid">
+            <div class="day-entry-item">
+              <span class="day-entry-label">막힌 것</span>
+              <div class="day-entry-text">
+                <p>1. 아젠다에 대해서 같이 논의를 하고 싶은데, 그냥 임의로 결론을 내버리고 실행을 해버린다. 너무 당황스럽다.</p>
+                <p>2. 기준을 잡고, 점수를 매겨서 아웃풋을 내보내는 작업은 언제 해도 모호하고 어려운 영역이다.</p>
+              </div>
+            </div>
+            <div class="day-entry-item">
+              <span class="day-entry-label">물어볼 것</span>
+              <div class="day-entry-text">없음</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-entry">
+          <div class="day-entry-head">
+            <span class="day-entry-day">Day 4</span>
+            <span class="day-entry-sep" aria-hidden="true">·</span>
+            <span class="day-entry-date">2026.12.24</span>
+          </div>
+          <div class="day-entry-grid">
+            <div class="day-entry-item">
+              <span class="day-entry-label">막힌 것</span>
+              <div class="day-entry-text">없음</div>
+            </div>
+            <div class="day-entry-item">
+              <span class="day-entry-label">물어볼 것</span>
+              <div class="day-entry-text">없음</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-entry">
+          <div class="day-entry-head">
+            <span class="day-entry-day">Day 5</span>
+            <span class="day-entry-sep" aria-hidden="true">·</span>
+            <span class="day-entry-date">2026.12.28</span>
+          </div>
+          <div class="day-entry-grid">
+            <div class="day-entry-item">
+              <span class="day-entry-label">막힌 것</span>
+              <div class="day-entry-text">
+                <p>1. 데이터 검증만 끝나면 카드 이미지 만드는 것은 금방이라고 생각했는데, 생각보다 일정한 규칙으로 배치하고 만드는 것에서 디테일 잡기가 끝이 없다.</p>
+              </div>
+            </div>
+            <div class="day-entry-item">
+              <span class="day-entry-label">물어볼 것</span>
+              <div class="day-entry-text">없음</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="day-entry is-empty">
+          <div class="day-entry-head">
+            <span class="day-entry-day">Day 6</span>
+            <span class="day-entry-sep" aria-hidden="true">·</span>
+            <span class="day-entry-date">2026.12.29</span>
+          </div>
+          <div class="day-entry-grid">
+            <div class="day-entry-item is-none">
+              <span class="day-entry-label">막힌 것</span>
+              <div class="day-entry-text"></div>
+            </div>
+            <div class="day-entry-item is-none">
+              <span class="day-entry-label">물어볼 것</span>
+              <div class="day-entry-text"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      </section>
+
+      <section class="section tab-panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
+      <div class="section-head">
+        <span class="num">5</span>
+        <h2 id="links">결과물 파일</h2>
+      </div>
+
+      <div class="group-head">
+        <h3>과제 결과물</h3>
+      </div>
+      <ul class="file-grid">
+        <li>
+          <a class="file-card" href="https://seeeeeeeen.github.io/my-agent/topic.html" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">HTML</span></span>
+              <span>
+                <span class="file-name">topic.html</span>
+                <span class="file-desc">주제 페이지 · 경제토픽 10건과 성공 기준</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="file-card" href="https://seeeeeeeen.github.io/my-agent/eval/score.html" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">HTML</span></span>
+              <span>
+                <span class="file-name">score.html</span>
+                <span class="file-desc">테스트 채점표 · 1차, 2차, 3차 결과</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="group-head next">
+        <h3>GitHub</h3>
+      </div>
+      <ul class="file-grid">
+        <li>
+          <a class="file-card" href="https://github.com/seeeeeeeen/my-agent" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">GH</span></span>
+              <span>
+                <span class="file-name">GitHub 저장소</span>
+                <span class="file-desc">my-agent 소스 코드 저장소</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="file-card" href="https://seeeeeeeen.github.io/my-agent/" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">WEB</span></span>
+              <span>
+                <span class="file-name">공개 주소</span>
+                <span class="file-desc">GitHub Pages 공개 사이트</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="file-card" href="https://seeeeeeeen.github.io/my-agent/app/" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">APP</span></span>
+              <span>
+                <span class="file-name">결과 화면</span>
+                <span class="file-desc">공개 주소 아래 app/ 화면</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="group-head next">
+        <h3>발표 화면</h3>
+      </div>
+      <ul class="file-grid">
+        <li>
+          <a class="file-card" href="https://seeeeeeeen.github.io/my-agent/talk/intro.html" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">HTML</span></span>
+              <span>
+                <span class="file-name">intro.html</span>
+                <span class="file-desc">발표 첫 화면 · 과제 소개</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="file-card" href="https://seeeeeeeen.github.io/my-agent/talk/roadmap.html" target="_blank" rel="noopener">
+            <span class="file-top">
+              <span class="file-icon" aria-hidden="true"><span class="file-ext">HTML</span></span>
+              <span>
+                <span class="file-name">roadmap.html</span>
+                <span class="file-desc">발표 마지막 화면 · 로드맵</span>
+              </span>
+            </span>
+            <span class="file-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+      </section>
+
+    </div>
+  </div>
+
+  </main>
+
+  </div>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+  // 탭이 헤더 바로 아래에 붙도록 헤더 높이를 알려 줌
+  const header = document.querySelector('header');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  }).observe(header);
+
+  function selectTab(index, moveFocus) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+    if (moveFocus) tabs[index].focus({ preventScroll: true });
+
+    // 헤더와 탭은 그대로 두고 새 내용의 처음부터 보여 줌
+    window.scrollTo(0, 0);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(index, false));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = tabs.length - 1;
+      }
+      if (nextIndex === null) return;
+      event.preventDefault();
+      selectTab(nextIndex, true);
+    });
+  });
+
+  selectTab(0, false);
+</script>
+</body>
+</html>

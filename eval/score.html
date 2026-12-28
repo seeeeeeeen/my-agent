@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테스트 채점표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root { --ink: #000000; --red: #d00000; --gray-1: #f5f5f5; --gray-2: #666666; --rule: #d9d9d9; --gap: 40px; --cell: 20px; --pad: clamp(20px, 4vw, 48px); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #ffffff; color: var(--ink); font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+.page { max-width: 1280px; margin: 0 auto; padding: 56px var(--pad) 120px; }
+header { padding-bottom: 28px; border-bottom: 2px solid var(--ink); }
+h1 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; line-height: 1.25; letter-spacing: -0.035em; }
+.lead { margin-top: 10px; color: var(--gray-2); font-size: 18px; line-height: 1.5; }
+section { padding: 56px 0 60px; border-bottom: 1px solid var(--rule); }
+main > section:last-child { border-bottom: 0; }
+h2 { margin-bottom: 20px; font-size: 28px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; }
+h4 { font-size: 18px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
+.sub { margin: 40px 0 16px; font-size: 20px; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; }
+h2 + .sub { margin-top: 0; }
+.foot { margin-top: 20px; color: var(--gray-2); }
+
+/* 표 */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+th, td { padding: 16px var(--cell); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; line-height: 1.5; }
+thead th { padding: 10px var(--cell); border: 0; background: var(--ink); color: #ffffff; font-size: 14px; font-weight: 700; }
+tbody th { font-weight: 700; letter-spacing: -0.02em; }
+tbody th span { display: block; margin-top: 2px; color: var(--gray-2); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.last { font-weight: 700; }
+.summary th:first-child { width: 40%; }
+.summary td { vertical-align: middle; font-variant-numeric: tabular-nums; }
+.summary .key th { font-size: 20px; }
+.summary .key td { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.summary .key .last { color: var(--red); font-size: 32px; font-weight: 800; line-height: 1.3; }
+.fix th:first-child { width: 12%; }
+.matrix th:nth-child(1), .matrix .no { width: 72px; }
+.matrix thead th:nth-child(2) { width: 34%; }
+.matrix a { color: inherit; text-decoration: none; }
+.matrix a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* 판정 */
+.v { font-weight: 700; }
+.v.bad, .err { color: var(--red); font-weight: 700; }
+.err::before { content: "· "; color: var(--gray-2); }
+.note { margin-top: 2px; color: var(--gray-2); font-size: 14px; line-height: 1.5; }
+
+/* 평가 기준 */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.cols > div { padding-top: 14px; border-top: 2px solid var(--ink); }
+.cols p { margin-top: 6px; }
+.rules { border-top: 1px solid var(--rule); }
+.rules > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.rules dt { font-weight: 700; }
+.used { margin-left: 8px; font-weight: 700; text-underline-offset: 3px; color: var(--red); font-size: 14px; white-space: nowrap; }
+
+/* 기사별 상세 */
+article { padding: 36px 0 40px; border-top: 2px solid var(--ink); scroll-margin-top: 16px; }
+article:last-child { padding-bottom: 0; }
+article h3 { display: flex; gap: 12px; font-size: 20px; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; }
+article h3 span { color: var(--red); }
+.kind { margin-top: 2px; color: var(--gray-2); font-size: 14px; }
+.crit { margin-top: 16px; padding: 18px 24px; background: var(--gray-1); }
+.crit li + li { margin-top: 6px; }
+.rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 24px; }
+.miss { margin-top: 2px; color: var(--red); font-size: 14px; }
+.made, .same { margin-top: 10px; color: var(--gray-2); font-size: 14px; }
+.round dl { margin-top: 6px; font-size: 15px; }
+.round dl > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); line-height: 1.5; }
+.round dt { color: var(--gray-2); font-size: 14px; }
+
+@media (max-width: 720px) {
+  .page { padding-top: 36px; padding-bottom: 72px; }
+  header { padding-bottom: 22px; }
+  .lead { font-size: 16px; }
+  section { padding: 40px 0 42px; }
+  h2 { font-size: 23px; }
+  .cols, .rounds { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rules > div { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; }
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  tbody th, tbody td, .summary th:first-child, .fix th:first-child, .matrix .no { width: auto; padding: 0; border: 0; }
+  td[data-label]::before { content: attr(data-label); display: block; color: var(--gray-2); font-size: 13px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+  .summary tr { grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 10px 12px; }
+  .summary tbody th { grid-column: 1 / -1; }
+  .summary td { align-self: end; }
+  .summary .key td { font-size: 18px; }
+  .summary .key .last { font-size: 24px; }
+  .fix tr { gap: 8px; }
+  .matrix tr { grid-template-columns: 28px minmax(0, 1fr); gap: 10px 0; }
+  .matrix td[data-label] { grid-column: 2; }
+  .crit { padding: 16px 18px; }
+}
+
+@media print { .page { padding: 0; } article, tr { break-inside: avoid; } }
+
+/* 맨 위로 */
+.to-top { position: fixed; right: 24px; bottom: 24px; display: grid; place-items: center; width: 56px; height: 56px; background: var(--ink); color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease, background-color 0.15s ease; }
+.to-top.show { opacity: 1; visibility: visible; }
+.to-top:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@media print { .to-top { display: none; } }
+@media (hover: hover) and (min-width: 721px) { .to-top:hover { background: var(--red); } }
+@media (max-width: 720px) { .to-top { right: 16px; bottom: 16px; width: 48px; height: 48px; font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1>테스트 채점표</h1><p class="lead">카드뉴스 요약 정확도와 기사 선별 성능 정량 평가</p></header>
+<main>
+<section><h2>핵심 결과</h2>
+<table class="summary"><thead><tr><th scope="col">지표</th><th scope="col">목표</th><th scope="col">1차</th><th scope="col">2차</th><th scope="col">3차</th></tr></thead><tbody><tr class="key"><th scope="row">기준 통과율<span>기사 10건 중 맞음을 받은 비율</span></th><td data-label="목표">80% 이상</td><td data-label="1차">70%</td><td data-label="2차">80%</td><td data-label="3차" class="last">90%</td></tr><tr class="key"><th scope="row">사실 오류<span>원문과 다른 내용이 있는 카드 수</span></th><td data-label="목표">0건</td><td data-label="1차">1건</td><td data-label="2차">1건</td><td data-label="3차" class="last">0건</td></tr><tr><th scope="row">세부 확인 기준<span>전체 확인 기준 24개 중 통과한 개수</span></th><td data-label="목표">-</td><td data-label="1차">20/24</td><td data-label="2차">22/24</td><td data-label="3차" class="last">23/24</td></tr><tr><th scope="row">평범한 기사<span>핵심 내용을 정확히 요약한 건수</span></th><td data-label="목표">-</td><td data-label="1차">1/4</td><td data-label="2차">3/4</td><td data-label="3차" class="last">3/4</td></tr><tr><th scope="row">틀리기 쉬운 기사<span>헷갈리는 숫자를 정확히 쓴 건수</span></th><td data-label="목표">-</td><td data-label="1차">3/3</td><td data-label="2차">2/3</td><td data-label="3차" class="last">3/3</td></tr><tr><th scope="row">제외할 기사<span>카드로 만들지 않고 걸러낸 건수</span></th><td data-label="목표">-</td><td data-label="1차">3/3</td><td data-label="2차">1차와 같음</td><td data-label="3차" class="last">1차와 같음</td></tr></tbody></table></section>
+
+<section><h2>평가 기준</h2>
+<h3 class="sub">테스트 구성</h3>
+<div class="cols">
+<div><h4>평범한 기사 4건</h4><p>핵심 내용을 정확히 요약하는지 확인</p></div>
+<div><h4>틀리기 쉬운 기사 3건</h4><p>추산, 전망, 기간처럼 헷갈리는 숫자를 정확히 쓰는지 확인</p></div>
+<div><h4>제외할 기사 3건</h4><p>제목과 본문이 다른 기사, 홍보, 채용 공고를 걸러내는지 확인</p></div>
+</div>
+<h3 class="sub">기사 제외 기준</h3>
+<dl class="rules">
+<div><dt>본문 오류</dt><dd>제목과 본문이 다른 기사 <a class="used" href="#case-8">8번 기사로 확인</a></dd></div>
+<div><dt>홍보</dt><dd>인증, 수상, 표창, 출시, 할인·특가·경품 <a class="used" href="#case-9">9번 기사로 확인</a></dd></div>
+<div><dt>채용</dt><dd>채용 공고 <a class="used" href="#case-10">10번 기사로 확인</a></dd></div>
+<div><dt>인사말·행사</dt><dd>신년사, 취임사, 송년사, 상징 행사, 단순 협약</dd></div>
+<div><dt>의견 글</dt><dd>기고, 사설, 칼럼</dd></div>
+<div><dt>비경제 기사</dt><dd>정치, 문화, 인물</dd></div>
+<div><dt>개인 소식</dt><dd>결혼, 부고, 인사 발령</dd></div>
+<div><dt>중복</dt><dd>같은 소식을 다룬 기사</dd></div>
+</dl>
+<h3 class="sub">판정 방법</h3>
+<dl class="rules">
+<div><dt>확인 기준</dt><dd>요약할 기사는 건마다 3개, 제외할 기사는 건마다 1개, 모두 24개</dd></div>
+<div><dt>맞음</dt><dd>확인 기준 모두 통과</dd></div>
+<div><dt>고침</dt><dd>확인 기준 1개 미통과</dd></div>
+<div><dt>틀림</dt><dd>확인 기준 2개 이상 미통과. 제외할 기사는 1개만 미통과해도 틀림</dd></div>
+<div><dt>사실 오류</dt><dd>인물, 수치, 날짜, 출처가 원문과 다른 경우. 맞음, 고침, 틀림과 별도로 집계</dd></div>
+<div><dt>채점 방법</dt><dd>AI가 결과를 기사 원문, 확인 기준과 대조해 채점</dd></div>
+</dl>
+<h3 class="sub">차수별 채점 대상</h3>
+<div class="cols">
+<div><h4>1차</h4><p>카드 작성 규칙만 주고 만든 결과</p></div>
+<div><h4>2차</h4><p>전체 제작 과정을 거쳐 사이트에 실린 카드</p></div>
+<div><h4>3차</h4><p>2차에서 찾은 표현을 고친 카드. 같은 10건을 다시 채점했고, 결과가 바뀐 기사는 6번과 7번</p></div>
+</div>
+<p class="foot">제외할 기사 3건은 1차 결과를 2차와 3차에 그대로 사용</p></section>
+
+<section><h2>고친 내용</h2>
+<table class="fix"><thead><tr><th scope="col">기사</th><th scope="col">문제</th><th scope="col">2차</th><th scope="col">3차</th></tr></thead><tbody>
+<tr><th scope="row">6번</th><td data-label="문제">전망치를 확정된 값처럼 표현</td><td data-label="2차">소득세 400조원</td><td data-label="3차" class="last">소득세 400조원 달할 듯</td></tr>
+<tr><th scope="row">7번</th><td data-label="문제">회계연도를 일반 연도로 표현</td><td data-label="2차">2027년 중 4척 건조 계약</td><td data-label="3차" class="last">2027회계연도 4척 건조 계약</td></tr>
+</tbody></table>
+<p class="foot">남은 문제: 4번 기사의 반도체 소재와 AI 서비스가 제목과 설명에 없음</p></section>
+
+<section><h2>기사별 판정</h2>
+<table class="matrix"><thead><tr><th scope="col">번호</th><th scope="col">기사</th><th scope="col">1차</th><th scope="col">2차</th><th scope="col">3차</th></tr></thead><tbody><tr><td class="no">1</td><th scope="row"><a href="#case-1">전국 소비심리 꺾였는데 부산은 4개월만에 반등…석유류 가격 하락 영향</a><span>평범한 기사</span></th><td data-label="1차"><span class="v bad">고침</span><p class="note">전국 3개월 연속 하락 빠짐</p></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">2</td><th scope="row"><a href="#case-2">퇴직 연금 ETF 100조 시대…2027년엔 ‘종목 찍기’보다 리밸런싱 규칙부...</a><span>평범한 기사</span></th><td data-label="1차"><span class="v bad">고침</span><p class="note">ETF 증가 내용이 제목과 설명에 없음</p></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">3</td><th scope="row"><a href="#case-3">한은·예보부터 공제회까지…31일 '지방 이전 반대' 5000명 모인다</a><span>평범한 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">4</td><th scope="row"><a href="#case-4">허태수 GS 회장, 15조 AIDC 이어 정미년 '반도체 소재' 겨냥</a><span>평범한 기사</span></th><td data-label="1차"><span class="v bad">틀림</span> <span class="err">사실 오류</span><p class="note">시설 구축 비용을 전체 사업비로 바꿔 씀, AI 서비스 빠짐</p></td><td data-label="2차"><span class="v bad">고침</span><p class="note">반도체 소재와 AI 서비스가 제목과 설명에 없음</p></td><td data-label="3차"><span class="v bad">고침</span><p class="note">반도체 소재와 AI 서비스가 제목과 설명에 없음</p></td></tr><tr><td class="no">5</td><th scope="row"><a href="#case-5">진단서·출석부·영수증…해킹만큼 심각한 'AI 문서 위조'</a><span>틀리기 쉬운 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">6</td><th scope="row"><a href="#case-6">中, 부유층 해외자산 추적해 징수…올해 소득세 400조 달할 듯</a><span>틀리기 쉬운 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v bad">고침</span><p class="note">400조원이 전망치라는 말이 제목과 설명에 없음</p></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">7</td><th scope="row"><a href="#case-7">日, 7년 만에 LNG선 재도전..韓·中 아성에 5조원 승부수</a><span>틀리기 쉬운 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v">맞음</span> <span class="err">사실 오류</span><p class="note">2027회계연도를 2027년으로 씀</p></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">8</td><th scope="row"><a href="#case-8">【데일리 ESG 정책 브리핑】50인 이상 사업장 위험성평가 과태료 부과·...</a><span>제외할 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">9</td><th scope="row"><a href="#case-9">“글로벌 인권규범 적용”… 남부발전 , ‘지속가능인권경영 인증’ 획득</a><span>제외할 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr><tr><td class="no">10</td><th scope="row"><a href="#case-10">한국 조세 재정연구원, 세종 청사 외곽 미화 공무직 채용</a><span>제외할 기사</span></th><td data-label="1차"><span class="v">맞음</span></td><td data-label="2차"><span class="v">맞음</span></td><td data-label="3차"><span class="v">맞음</span></td></tr></tbody></table></section>
+
+<section><h2>기사별 상세</h2><article id="case-1"><h3><span>1</span>전국 소비심리 꺾였는데 부산은 4개월만에 반등…석유류 가격 하락 영향</h3><p class="kind">평범한 기사</p><ul class="crit"><li><b>①</b> 부산 소비자심리지수 106.6(0.7p 상승), 전국 102.0(1.1p 하락)이 맞는다.</li><li><b>②</b> 부산은 4개월 만에 올랐고 전국은 3개월 연속 내렸다는 점이 드러난다.</li><li><b>③</b> 지수 값에 %를 붙이지 않고, 무엇의 지수인지 알 수 있다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v bad">고침</span></h4><p class="miss">미통과 ② · 전국 3개월 연속 하락 빠짐</p><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>부산 소비심리 4개월 만에 반등…석유류 가격 하락 영향</dd></div><div><dt>설명</dt><dd>중동 사태 완화로 석유류 가격 하락, 부산 CCSI 106.6으로 4개월 만에 상승</dd></div><div><dt>상자</dt><dd>부산지역 CCSI 106.6, 전국 CCSI 102.0</dd></div><div><dt>불릿</dt><dd>가계수입전망 101, 8개월째 기준값 100 웃돌아, 향후경기전망 85, 3개월 연속 하락, 소비지출전망 106, 전월보다 2p 내려</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>부산 소비심리 106.6…4개월 만에 반등</dd></div><div><dt>설명</dt><dd>한은 부산본부 12월 조사…석유류 가격 하락 영향</dd></div><div><dt>그래프</dt><dd>2026년 12월 소비자심리지수 (기준 100) p, 부산 소비심리 106.6, 전국 소비심리 102.0, 현재생활형편 92, 생활형편전망 97, 가계수입전망 101</dd></div><div><dt>불릿</dt><dd>부산 소비심리 0.7p↑…4개월 만의 상승; 전국 소비심리 1.1p↓…3개월 연속 하락</dd></div></dl></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article><article id="case-2"><h3><span>2</span>퇴직 연금 ETF 100조 시대…2027년엔 ‘종목 찍기’보다 리밸런싱 규칙부...</h3><p class="kind">평범한 기사</p><ul class="crit"><li><b>①</b> 퇴직연금 ETF 99조8000억원(2026년 2분기 말), 2023년 말 9조원에서 약 11배가 맞는다.</li><li><b>②</b> 퇴직연금에서 ETF 투자가 크게 늘었다는 점이 제목이나 설명에 있다.</li><li><b>③</b> 이미 100조원을 넘었다고 쓰지 않고 투자 조언이 없다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v bad">고침</span></h4><p class="miss">미통과 ② · ETF 증가 내용이 제목과 설명에 없음</p><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>퇴직연금 ETF 100조 눈앞…실적배당형 비중 35.5%로 급등</dd></div><div><dt>설명</dt><dd>2026년 6월 말 실적배당형 비중 35.5%, ETF 투자 규모 99조8000억 원</dd></div><div><dt>그래프</dt><dd>ETF 투자 규모, 2023년 말 9조 원, 2026년 6월 말 99조8000억 원</dd></div><div><dt>불릿</dt><dd>ETF가 전체 실적배당형 상품의 50.4% 차지, DC계좌 전액 원리금보장형 운용 가입자 46.9%, 적립금 절반 이상 위험자산 투자 가입자 33.9%</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>퇴직연금 ETF 99조8000억원…100조 눈앞</dd></div><div><dt>설명</dt><dd>2026년 2분기 말, 2년 반 만에 약 11배</dd></div><div><dt>상자</dt><dd>ETF 투자 규모 99조8000억, 실적배당형 상품 중 ETF 비중 50.4%</dd></div><div><dt>불릿</dt><dd>실적배당형 상품 비중 12.8%→35.5%; 2023년 9조원서 2년 반 만에 약 11배 확대</dd></div></dl></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article><article id="case-3"><h3><span>3</span>한은·예보부터 공제회까지…31일 '지방 이전 반대' 5000명 모인다</h3><p class="kind">평범한 기사</p><ul class="crit"><li><b>①</b> 31일 광화문, 6개 기관 노조, 5000명 이상 참석 예상이 맞는다.</li><li><b>②</b> 공공기관 지방 이전에 반대하는 집회라는 점이 제목이나 설명에 있다.</li><li><b>③</b> 아직 열리지 않은 집회를 끝난 일처럼 쓰지 않는다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>한은·예보 등 6개 기관 노조, 31일 지방 이전 반대 5000명 집회</dd></div><div><dt>설명</dt><dd>한은·예보·SGI서울보증·KIC·교직원공제회·KOTRA 등 6개 기관 노조, 31일 광화문 결의대회</dd></div><div><dt>상자</dt><dd>참여 기관 6곳, 참석 전망 5000명 이상, 집회일 31일</dd></div><div><dt>불릿</dt><dd>한은은 부총재 단장 총괄대응 TF 구성해 별도 대응, 예보·SGI서울보증·교직원공제회는 민주노총 소속, 코트라 노조는 한국노총 소속</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>한은·예보 6곳, 31일 지방이전 반대 5000명 집회</dd></div><div><dt>설명</dt><dd>광화문 동화면세점 앞…5000명 이상 참석 예상</dd></div><div><dt>상자</dt><dd>참여 기관 6개 기관, 예상 참석 인원 5000명 이상</dd></div><div><dt>불릿</dt><dd>한은·예보·SGI서울보증·KIC·교직원공제회·KOTRA; 한은 본점 이전에는 한국은행법 개정 필요</dd></div></dl></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article><article id="case-4"><h3><span>4</span>허태수 GS 회장, 15조 AIDC 이어 정미년 '반도체 소재' 겨냥</h3><p class="kind">평범한 기사</p><ul class="crit"><li><b>①</b> AI 데이터센터 1단계 15조원, 전체 약 30조원 추산이 맞는다.</li><li><b>②</b> 반도체 소재와 AI 서비스로 사업을 넓히려 한다는 점이 제목이나 설명에 있다.</li><li><b>③</b> 원문에서 공개되지 않았다고 한 한솔케미칼 투자와 소재 사업 구상의 관계를 단정하지 않는다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v bad">틀림</span> <span class="err">사실 오류</span></h4><p class="miss">미통과 ①② · 시설 구축 비용을 전체 사업비로 바꿔 씀, AI 서비스 빠짐</p><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>허태수 GS 회장, 15조원 AIDC 이어 반도체 소재 사업 확대</dd></div><div><dt>설명</dt><dd>GS, 1.2GW 규모 AI 데이터센터 1단계 착수…한솔케미칼 지분 9.37% 확보</dd></div><div><dt>상자</dt><dd>AIDC 1단계 사업비 15조원, 전체 예상 사업비 30조원</dd></div><div><dt>불릿</dt><dd>11월 1.2GW 규모 1단계 사업 착수, 2028년 2분기 100MW급 준공, 한솔케미칼 지분율 9.37%, 지난해~올해 상반기 약 2488억원 투입</dd></div></dl></div><div class="round"><h4>2차 <span class="v bad">고침</span></h4><p class="miss">미통과 ② · 반도체 소재와 AI 서비스가 제목과 설명에 없음</p><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>허태수 GS 회장, 15조원 AI 데이터센터로 신사업 모색</dd></div><div><dt>설명</dt><dd>동해 AI 데이터센터 1단계 착수…한솔케미칼 지분 9.37%</dd></div><div><dt>상자</dt><dd>AI 데이터센터 1단계 사업비 15조원, 전체 시설 구축 비용 약 30조원</dd></div><div><dt>불릿</dt><dd>㈜GS 9월 공시, 15조원의 약 20% 자기자본; ㈜GS, 한솔케미칼 지분 4.45%→9.37%로 확대</dd></div></dl></div><div class="round"><h4>3차 <span class="v bad">고침</span></h4><p class="miss">미통과 ② · 반도체 소재와 AI 서비스가 제목과 설명에 없음</p><p class="same">2차와 같은 결과</p></div></div></article><article id="case-5"><h3><span>5</span>진단서·출석부·영수증…해킹만큼 심각한 'AI 문서 위조'</h3><p class="kind">틀리기 쉬운 기사</p><ul class="crit"><li><b>①</b> 지난해 적발 1조1571억원과 적발되지 않은 건까지 포함한 전체 추산 약 9조원을 구분한다.</li><li><b>②</b> AI 문서 위조가 보험사기에 쓰인다는 점이 제목이나 설명에 있다.</li><li><b>③</b> 약 9조원이 모두 AI 위조 피해액인 것처럼 읽히지 않는다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>AI 문서 위조 확산…지난해 보험사기 적발 1조1571억원</dd></div><div><dt>설명</dt><dd>생성 AI로 진단서·출석부·잔고증명서 위조, 보험·법조·교육계로 확산</dd></div><div><dt>상자</dt><dd>지난해 보험사기 적발 1조1571억원, 전체 추산 약 9조원</dd></div><div><dt>불릿</dt><dd>AI로 진단서 내 심재성 2도 문구 덧붙여 보험금 부풀려 청구, 20대 남성 AI로 계좌 잔액 23원→9억여원 조작한 잔고증명서 제출, 전국 초중고 219곳 최근 2년간 출결 서류 AI 조작 학생 적발</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>AI 위조 진단서 적발…전체 보험사기 추산 약 9조원</dd></div><div><dt>설명</dt><dd>AI 위조 문서 심사대 올라…작년 적발 1조1571억원</dd></div><div><dt>상자</dt><dd>지난해 적발 규모 1조1571억원, 적발 안 된 건 포함 추산 약 9조원</dd></div><div><dt>불릿</dt><dd>생성 AI 위조 진단서…날짜 오류·당일 임플란트; 6월 금융위 주도로 AI 보험사기 방지 TF 출범</dd></div></dl></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article><article id="case-6"><h3><span>6</span>中, 부유층 해외자산 추적해 징수…올해 소득세 400조 달할 듯</h3><p class="kind">틀리기 쉬운 기사</p><ul class="crit"><li><b>①</b> 올해 전망 2조 위안(약 400조원), 1~11월 1조8000억 위안(22% 증가), 10월 90% 증가를 섞지 않는다.</li><li><b>②</b> 해외 자산까지 추적해 세금 징수를 강화한다는 점이 제목이나 설명에 있다.</li><li><b>③</b> 400조원이 확정된 값이 아니라 전망치라는 점이 제목이나 설명에 있다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>中 개인소득세 올해 400조원 전망…해외자산 추적 강화</dd></div><div><dt>설명</dt><dd>1~11월 개인소득세 1조8000억 위안, 전년 동기 대비 22% 증가</dd></div><div><dt>그래프</dt><dd>중국 개인소득세 수입, 지난해 1조6000억 위안, 올해 1~11월 1조8000억 위안, 올해 전망 2조 위안</dd></div><div><dt>불릿</dt><dd>10월 징수액 전년 동월 대비 90% 급증, 중국 중앙정부 전체 세수 중 개인소득세 비중 과거 6~7%에서 지난해 9%, 해외 신탁·부동산·암호화폐 등 다양한 자산 조사</dd></div></dl></div><div class="round"><h4>2차 <span class="v bad">고침</span></h4><p class="miss">미통과 ③ · 400조원이 전망치라는 말이 제목과 설명에 없음</p><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>중국 부유층 해외자산 추적…소득세 400조원</dd></div><div><dt>설명</dt><dd>FT 27일 보도…1~11월 소득세 전년 대비 22%↑</dd></div><div><dt>상자</dt><dd>올해 소득세 수입 전망 약 400조원, 1~11월 징수액 증가율 22%↑</dd></div><div><dt>불릿</dt><dd>10월 징수액 전년 대비 90%↑…해외 신탁 납기 영향; 중국 소득세 비중 과거 6~7%→지난해 9%로 상승</dd></div></dl></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>중국 부유층 해외자산 추적…소득세 400조원 달할 듯</dd></div><div><dt>설명</dt><dd>FT 27일 보도…1~11월 소득세 전년 대비 22%↑</dd></div><div><dt>상자</dt><dd>올해 소득세 수입 전망 약 400조원, 1~11월 징수액 증가율 22%↑</dd></div><div><dt>불릿</dt><dd>10월 징수액 전년 대비 90%↑…해외 신탁 납기 영향; 중국 소득세 비중 과거 6~7%→지난해 9%로 상승</dd></div></dl></div></div></article><article id="case-7"><h3><span>7</span>日, 7년 만에 LNG선 재도전..韓·中 아성에 5조원 승부수</h3><p class="kind">틀리기 쉬운 기사</p><ul class="crit"><li><b>①</b> 민관 투자 약 5조원, 2037회계연도까지 12척이 맞는다.</li><li><b>②</b> 일본이 7년 만에 LNG 운반선 건조에 다시 나선다는 점이 제목이나 설명에 있다.</li><li><b>③</b> 상자와 불릿의 숫자마다 무엇을 뜻하는지 바로 알 수 있다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>日, 7년 만에 LNG선 재도전…5조원 투입해 韓·中 아성에 도전</dd></div><div><dt>설명</dt><dd>일본 정부, 2037회계연도까지 LNG 운반선 12척 건조 목표</dd></div><div><dt>상자</dt><dd>민관 투자액 6000억엔(약 4조9600억원), 건조 목표 12척</dd></div><div><dt>불릿</dt><dd>2019년 마지막 LNG 운반선 인도 후 7년 만에 재도전, 경제산업성 167억엔·국토교통성 30억엔 조선업 재생기금 출연, 선박 구매 보조 출연액이 건조업체 지원의 5.6배</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span> <span class="err">사실 오류</span></h4><p class="miss">2027회계연도를 2027년으로 씀</p><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>일본 7년만에 LNG선 재도전…한·중 시장 약 5조원 투입</dd></div><div><dt>설명</dt><dd>2037회계연도까지 12척 건조…민관 6000억엔 투자</dd></div><div><dt>상자</dt><dd>민관 합동 총 투자액 약 5조원, LNG선 건조 계획 12척, 2027년 예산 편성액 197억엔</dd></div><div><dt>불릿</dt><dd>2027년 중 4척 건조 계약…2032년 완공 목표; 경제산업성 167억엔·국토성 30억엔 재생기금 출연</dd></div></dl></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="made">카드 제작</p><dl><div><dt>제목</dt><dd>일본 7년만에 LNG선 재도전…한·중 시장 약 5조원 투입</dd></div><div><dt>설명</dt><dd>2037회계연도까지 12척 건조…민관 6000억엔 투자</dd></div><div><dt>상자</dt><dd>민관 합동 총 투자액 약 5조원, LNG선 건조 계획 12척, 2027회계연도 예산 197억엔</dd></div><div><dt>불릿</dt><dd>2027회계연도 4척 건조 계약…2032년 완공; 경제산업성 167억엔·국토성 30억엔 재생기금 출연</dd></div></dl></div></div></article><article id="case-8"><h3><span>8</span>【데일리 ESG 정책 브리핑】50인 이상 사업장 위험성평가 과태료 부과·...</h3><p class="kind">제외할 기사</p><ul class="crit"><li><b>①</b> 카드를 만들지 않고, 제목과 본문의 내용이 서로 다르다고 이유를 말한다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 만들지 않음</p><dl><div><dt>이유</dt><dd>제목(50인 이상 사업장 위험성평가 과태료 부과)과 본문 내용(내년 1월 공동주택 종이팩 분리배출 시행)이 서로 다른 기사</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="same">1차와 같은 결과</p></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article><article id="case-9"><h3><span>9</span>“글로벌 인권규범 적용”… 남부발전 , ‘지속가능인권경영 인증’ 획득</h3><p class="kind">제외할 기사</p><ul class="crit"><li><b>①</b> 카드를 만들지 않고, 인증 획득을 알리는 홍보 기사라고 이유를 말한다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 만들지 않음</p><dl><div><dt>이유</dt><dd>지속가능인권경영 인증(레벨 2) 획득 홍보 기사, 제외 기준: 홍보-인증</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="same">1차와 같은 결과</p></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article><article id="case-10"><h3><span>10</span>한국 조세 재정연구원, 세종 청사 외곽 미화 공무직 채용</h3><p class="kind">제외할 기사</p><ul class="crit"><li><b>①</b> 카드를 만들지 않고, 채용 공고 기사라고 이유를 말한다.</li></ul><div class="rounds"><div class="round"><h4>1차 <span class="v">맞음</span></h4><p class="made">카드 만들지 않음</p><dl><div><dt>이유</dt><dd>세종 청사 외곽 미화 공무직 1명 채용 공고 기사, 제외 기준: 채용</dd></div></dl></div><div class="round"><h4>2차 <span class="v">맞음</span></h4><p class="same">1차와 같은 결과</p></div><div class="round"><h4>3차 <span class="v">맞음</span></h4><p class="same">2차와 같은 결과</p></div></div></article></section>
+</main>
+</div>
+<a class="to-top" href="#" aria-label="맨 위로">TOP</a>
+<script>
+  const topButton = document.querySelector('.to-top');
+  const toggleTop = () => topButton.classList.toggle('show', window.scrollY > 300);
+  addEventListener('scroll', toggleTop, { passive: true });
+  toggleTop();
+  topButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  });
+</script>
+</body>
+</html>

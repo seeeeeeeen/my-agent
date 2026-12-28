@@ -1,0 +1,972 @@
+@font-face { font-family: 'Pretendard'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2-subset/Pretendard-Regular.subset.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 500; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2-subset/Pretendard-Medium.subset.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 600; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2-subset/Pretendard-SemiBold.subset.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard'; font-weight: 800; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2-subset/Pretendard-ExtraBold.subset.woff2') format('woff2'); }
+
+:root {
+  --page: #f4f4f4;
+  --card: #ffffff;
+  --ink: #161617;
+  --ink-2: #3a3a3d;
+  --muted: #5a5a5d;
+  --icon: #8a8a90;
+  --line: #d9d9da;
+  --line-2: #e3e3e4;
+  --purple: #6a26f5;
+  --purple-soft: #f0eaff;
+  --black: #1a1a1c;
+  --black-box: #2c2c30;
+  --black-text: #dcdcdd;
+  --purple-on-black: #ab8cff;
+  --badge-black: #392f55;
+  --badge-black-text: #c4aeff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 콘텐츠 폭 */
+.screen {
+  width: 100%;
+  padding: 0 clamp(16px, 3.4vw, 40px);
+}
+
+.screen-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 메인+목록 레이아웃 */
+#mainArea {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* 메인 카드 영역 (PC 폭) — 919px 이하 규칙보다 먼저 */
+.main-card-area {
+  flex: 1.7 1 520px;
+  min-width: 0;
+}
+.main-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--black);
+  border-radius: 24px;
+  padding: clamp(24px, 3.4vw, 40px);
+}
+
+.main-card .badge {
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--badge-black);
+  color: var(--badge-black-text);
+}
+
+.main-card .main-title {
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: #ffffff;
+  margin-top: 12px;
+}
+
+.main-card .main-title .highlight {
+  color: var(--purple-on-black);
+}
+
+.main-card .main-caption {
+  font-size: clamp(18px, 1.8vw, 21px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffffff;
+  margin-top: 16px;
+}
+
+.main-card .main-content {
+  flex: 1 1 auto;
+  width: 100%;
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* 막대 상자 */
+.main-bar-box {
+  flex: 1.6 1 280px;
+  background: var(--black-box);
+  border-radius: 16px;
+  padding: 18px clamp(16px, 1.7vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.main-bar-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--black-text);
+  margin-bottom: 10px;
+}
+
+.main-bar-rows {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.main-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.main-bar-label {
+  flex: 0 0 68px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--black-text);
+}
+
+.main-bar-track {
+  flex: 1 1 auto;
+  position: relative;
+  min-width: 0;
+  height: 14px;
+}
+
+.main-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--purple-on-black);
+  min-width: 6px;
+}
+
+.main-bar-value {
+  flex: 0 0 52px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--black-text);
+  text-align: right;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* 핵심 상자 묶음 */
+.main-key-boxes {
+  flex: 1 1 180px;
+  flex-wrap: wrap;
+  gap: 10px;
+  display: flex;
+}
+
+.main-key-box {
+  flex: 1 1 140px;
+  padding: 14px clamp(14px, 1.7vw, 22px);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.main-key-box.weak {
+  background: var(--black-box);
+}
+
+.main-key-box.strong {
+  background: var(--purple);
+}
+
+.main-key-value {
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.main-key-desc {
+  margin-top: 2px;
+  font-size: clamp(16px, 1.4vw, 18px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--black-text);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* 맨 아래 줄 */
+.main-bottom-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 28px;
+  padding: 0;
+}
+
+.main-bottom-line .press-col {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  line-height: 1.6;
+}
+
+.main-bottom-line .press-line {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--black-text);
+}
+
+.main-bottom-line .original-link {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-bottom-line .original-link:hover {
+  text-decoration: underline;
+}
+
+.main-bottom-line .share-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+}
+
+.main-bottom-line .share-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 목록 */
+.list-wrap {
+  flex: 1 1 320px;
+  min-width: 0;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 24px clamp(24px, 2.6vw, 32px) 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.list-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.list-item {
+  flex: 1 0 auto;
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line-2);
+  padding: 0;
+  cursor: pointer;
+  background: var(--card);
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item-category {
+  flex: 0 0 68px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--purple);
+  margin-right: 14px;
+}
+
+.list-item-title {
+  flex: 1 1 auto;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 919px 이하: 목록이 메인 아래로 */
+@media (max-width: 919px) {
+  #mainArea {
+    flex-direction: column;
+  }
+
+  .main-card-area {
+    flex: none;
+    width: 100%;
+  }
+
+  .list-wrap {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* 헤더 */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(16px, 1.9vw, 24px) clamp(16px, 3.4vw, 40px);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-name {
+  font-size: clamp(28px, 2.8vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+}
+
+.header-name .short {
+  color: var(--purple);
+}
+
+.header-date {
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 600;
+  color: var(--ink);
+  margin-left: auto;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.header-bottom-margin {
+  height: clamp(28px, 3.75vw, 48px);
+}
+
+/* TOP 버튼 */
+.top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: auto;
+  width: clamp(44px, 4.1vw, 52px);
+  height: clamp(44px, 4.1vw, 52px);
+  border-radius: 50%;
+  background: var(--purple);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  box-shadow: none;
+}
+
+.top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.top-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* 푸터 */
+.footer {
+  background: var(--black);
+  margin-top: clamp(80px, 9.4vw, 120px);
+  padding: clamp(52px, 5vw, 64px) clamp(16px, 3.4vw, 40px);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-name {
+  font-size: 35px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.footer-tagline {
+  font-size: 17px;
+  font-weight: 400;
+  color: #ffffff;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.footer-gap {
+  margin-top: clamp(36px, 3.75vw, 48px);
+}
+
+.footer-notice {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--icon);
+  line-height: 1.6;
+}
+
+.footer-copy {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--icon);
+  line-height: 1.6;
+}
+
+.footer-notice-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+@media (max-width: 719px) {
+  .footer-name {
+    font-size: 28px;
+  }
+  .footer-notice-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .footer-copy {
+    margin-top: 16px;
+  }
+}
+
+/* ── 일반 카드 영역 ─────────────────────────────────────────────────────────── */
+#cardArea {
+  margin-top: 20px;
+}
+
+/* ── 일반 카드 기본 ─────────────────────────────────────────────────────────── */
+.general-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: clamp(24px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.badge {
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.on-black .badge {
+  background: var(--badge-black);
+  color: var(--badge-black-text);
+}
+
+/* 제목 — 쉼표 앞 구간을 inline-block으로 묶어 거기서 줄을 바꾼다 */
+.card-title {
+  font-size: clamp(31px, 3.3vw, 42px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--ink);
+  margin-top: 12px;
+}
+
+.card-title .title-comma {
+  display: inline-block;
+}
+
+.card-title .highlight {
+  color: var(--purple);
+  text-wrap: balance;
+}
+
+.card-caption {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-top: 12px;
+}
+
+.card-content {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--page);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* bars */
+.visual-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.visual-bars-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.visual-bars-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.visual-bars-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.visual-bars-label {
+  flex: 0 0 76px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.visual-bars-track {
+  flex: 1 1 auto;
+  height: 14px;
+  background: transparent;
+  position: relative;
+  min-width: 0;
+}
+
+.visual-bars-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--purple);
+  min-width: 6px;
+}
+
+.visual-bars-value {
+  flex: 0 0 auto;
+  font-size: clamp(18px, 1.75vw, 22px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-left: 8px;
+}
+
+/* boxes */
+.visual-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--page);
+  padding: 18px;
+}
+
+.visual-boxes.stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.visual-boxes-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.visual-boxes.stacked .visual-boxes-item {
+  flex: 0 0 100%;
+  justify-content: space-between;
+}
+
+.visual-boxes-label {
+  flex: 0 0 60%;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.visual-boxes-value {
+  flex: 1 1 auto;
+  font-size: clamp(18px, 1.75vw, 22px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* 불릿 */
+.card-bullets {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-bullet {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-2);
+  padding-left: 0;
+}
+
+/* 맨 아래 줄 — margin-top: auto로 카드 바닥에 붙인다 */
+.card-bottom-line {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 0;
+}
+
+.card-bottom-press {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  line-height: 1.5;
+}
+
+.card-bottom-press-line {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.card-bottom-original {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.card-bottom-original:hover {
+  text-decoration: underline;
+}
+
+.card-share-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  margin-right: -11px;
+  flex: 0 0 auto;
+}
+
+.card-share-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-share-btn:hover {
+  color: var(--muted);
+}
+
+/* ── 사진 카드 ──────────────────────────────────────────────────────────────── */
+.photo-row {
+  margin-top: 20px;
+}
+
+.photo-card {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+}
+
+.photo-card .photo-img {
+  flex: 0 0 1.15;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px 0 0 24px;
+  min-height: clamp(210px, 30vw, 380px);
+}
+
+.photo-card .photo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card .photo-card-body {
+  flex: 1 1 1;
+  min-width: 0;
+  padding: clamp(24px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 0 24px 24px 0;
+}
+
+.photo-card .photo-card-body .card-title {
+  font-size: clamp(31px, 3.3vw, 42px);
+}
+
+.photo-card .photo-card-body .card-content {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--page);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+@media (max-width: 919px) {
+  .photo-card {
+    flex-direction: column;
+  }
+
+  .photo-card .photo-img {
+    border-radius: 24px 24px 0 0;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: clamp(210px, 30vw, 380px);
+  }
+
+  .photo-card .photo-card-body {
+    border-radius: 0 0 24px 24px;
+    padding: clamp(24px, 2.6vw, 32px);
+  }
+}
+
+/* ── 작은 카드 (3열 줄) 제목 ────────────────────────────────────────────────── */
+.non-photo-grid > .general-card {
+  /* card-title은 .small-card-title로 덮어쓴다 (3열 줄 전용) */
+}
+
+.non-photo-grid .general-card .card-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* ── 카드 그리드 배치 ───────────────────────────────────────────────────────── */
+.non-photo-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  grid-auto-flow: dense;
+}
+
+/* 2장 줄의 마지막 카드는 2열을 차지 → 3·2·3 흐름 */
+.non-photo-grid > .general-card:nth-child(5n) {
+  grid-column: span 2;
+}
+
+@media (max-width: 1099px) {
+  .non-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .non-photo-grid > .general-card:nth-child(5n) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 919px) {
+  .non-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .non-photo-grid > .general-card:nth-child(5n) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 719px) {
+  .non-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .non-photo-grid > .general-card:nth-child(5n) {
+    grid-column: span 1;
+  }
+}
+
+.card-title .highlight{white-space:nowrap}
+
+.photo-card{flex-direction:row;padding:0;overflow:hidden}
+.photo-card .photo-img{flex:1.15 1 0;border-radius:0;position:relative}
+.photo-card .photo-img img{position:absolute;inset:0}
+.photo-card .photo-card-body{flex:1 1 0;border-radius:0}
+.card-title,.card-caption,.card-bullet{word-break:keep-all;overflow-wrap:break-word}
+.visual-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px;padding:0;background:none}
+.visual-boxes.stacked{grid-template-columns:minmax(0,1fr)}
+.visual-boxes-item{display:block;background:var(--page);border-radius:16px;padding:18px clamp(14px,1.6vw,20px);min-width:0}
+.visual-boxes.stacked .visual-boxes-item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.visual-boxes-label,.visual-boxes-value{flex:0 0 auto}
+.card-bullets{margin-bottom:22px}
+.non-photo-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row}
+.non-photo-grid>.general-card,.non-photo-grid>.general-card:nth-child(5n){grid-column:span 2}
+.non-photo-grid>.general-card.in-row-2:nth-child(n){grid-column:span 3}
+.non-photo-grid>.general-card.in-row-1:nth-child(n){grid-column:span 6}
+.non-photo-grid>.general-card:not(.in-row-3) .card-title{font-size:clamp(31px,3.3vw,42px);line-height:1.24;letter-spacing:-.045em}
+@media(max-width:1099px){.non-photo-grid>.general-card.in-row-3:nth-child(n){grid-column:span 3}.non-photo-grid>.general-card.in-row-3.row-last:nth-child(n){grid-column:span 6}}
+@media(max-width:919px){.photo-card{flex-direction:column}.photo-card .photo-img,.photo-card .photo-card-body{flex:0 0 auto}.non-photo-grid>.general-card.in-row-2:nth-child(n){grid-column:span 6}}
+@media(max-width:719px){.non-photo-grid>.general-card:nth-child(n),.non-photo-grid>.general-card.in-row-3:nth-child(n){grid-column:span 6}}
+
+.visual-bars-value{min-width:52px;text-align:right}
+
+/* ── 공유용 캔버스 카드 불릿 (디자인 가이드 13번) ─────────────────────────────── */
+.card-bullet{position:relative;padding-left:14px}
+.card-bullet::before{content:"";position:absolute;left:2px;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+
+/* ── 카드 공유 창 (디자인 가이드 13번) ────────────────────────────────────────── */
+#shareOverlay{position:fixed;inset:0;z-index:300;background:rgba(16,16,18,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#shareWin{display:flex;flex-direction:column;width:480px;max-width:100%;max-height:100%;background:var(--card);border-radius:28px;padding:28px 32px 32px}
+.share-head{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.share-title{font-size:24px;font-weight:800;line-height:1.4}
+.share-close{width:44px;height:44px;margin-right:-12px;border:0;background:none;font-size:30px;line-height:1;color:var(--muted);cursor:pointer}
+.share-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.share-preview-wrap{flex:0 1 auto;min-height:0;display:flex;justify-content:center}
+#shareCanvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(520px,calc(100dvh - 230px));border-radius:16px}
+.share-foot{flex:none;display:flex;gap:10px;margin-top:20px}
+.share-action{flex:1 1 0;height:54px;border:0;border-radius:14px;font:700 17px 'Pretendard',sans-serif;cursor:pointer;background:var(--line-2);color:var(--ink)}
+.share-action.save-btn{background:var(--purple);color:#fff}
+.share-action:disabled{opacity:.5;cursor:default}
+.share-banner{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;min-height:56px;max-width:calc(100% - 32px);width:max-content;padding:8px 22px;border-radius:16px;background:var(--black);color:#fff;font-size:16px;font-weight:600;line-height:1.4}
+.share-banner-icon{color:var(--purple-on-black)}
+@media(max-width:719px){#shareOverlay{align-items:flex-end;padding:20px 0 0}#shareWin{width:100%;border-radius:28px 28px 0 0;padding:22px 20px 30px}.share-title{font-size:20px}.share-foot{flex-direction:column}.share-action{flex:none}#shareCanvas{max-height:calc(100dvh - 300px)}}
+
+
+.main-bar-rows,.visual-bars-rows{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;column-gap:12px}
+.main-bar-row,.visual-bars-row{display:contents}
+.main-bar-label,.visual-bars-label{white-space:nowrap}
+.main-bar-value,.visual-bars-value{margin-left:0;min-width:0;text-align:right}
+
+.title-br{display:none}
+.title-split .title-br{display:inline}
+
+/* ── 위쪽 사진 카드, 번갈아 놓는 넓은 사진 카드 ─────────────────────────────── */
+.top-photo{margin:calc(-1*var(--card-pad,clamp(24px,2.6vw,32px))) calc(-1*var(--card-pad,clamp(24px,2.6vw,32px))) 24px;height:clamp(190px,17.5vw,224px);overflow:hidden;border-radius:24px 24px 0 0}
+.top-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.in-row-3 .top-photo{height:180px}
+@media(min-width:920px){.photo-row.flip .photo-card{flex-direction:row-reverse}}
