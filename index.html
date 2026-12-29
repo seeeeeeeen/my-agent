@@ -635,6 +635,10 @@
     color: #767676;
   }
 
+  .day-entry-item.is-wide {
+    grid-column: 1 / -1;
+  }
+
   .section-note {
     margin: 0;
     font-size: var(--fs-small);
@@ -804,7 +808,7 @@
 
     .tab-list {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       overflow: visible;
       padding-bottom: 0;
@@ -1007,6 +1011,9 @@
         <button type="button" class="tab" id="tab-links" role="tab" aria-controls="panel-links" aria-selected="false" tabindex="-1">
           <span class="tab-num">5</span><span>결과물</span>
         </button>
+        <button type="button" class="tab" id="tab-retro" role="tab" aria-controls="panel-retro" aria-selected="false" tabindex="-1">
+          <span class="tab-num">6</span><span>일주일 회고</span>
+        </button>
       </div>
     </div>
 
@@ -1191,7 +1198,7 @@
         <li class="done"><span class="day">Day 3</span><span class="st">완료</span></li>
         <li class="done"><span class="day">Day 4</span><span class="st">완료</span></li>
         <li class="done"><span class="day">Day 5</span><span class="st">완료</span></li>
-        <li class="next"><span class="day">Day 6</span><span class="st">예정</span></li>
+        <li class="done"><span class="day">Day 6</span><span class="st">완료</span></li>
       </ol>
 
       <div class="table-wrap">
@@ -1234,7 +1241,7 @@
               <td data-label="목표">발표</td>
               <td data-label="주요 작업">과제 소개, 결과물 시연, 로드맵 설명</td>
               <td data-label="결과물">5분 발표</td>
-              <td data-label="상태"><span class="pill pill-next">예정</span></td>
+              <td data-label="상태"><span class="pill pill-red">완료</span></td>
             </tr>
           </tbody>
         </table>
@@ -1368,20 +1375,20 @@
           </div>
         </article>
 
-        <article class="day-entry is-empty">
+        <article class="day-entry">
           <div class="day-entry-head">
             <span class="day-entry-day">Day 6</span>
             <span class="day-entry-sep" aria-hidden="true">·</span>
             <span class="day-entry-date">2026.12.29</span>
           </div>
           <div class="day-entry-grid">
-            <div class="day-entry-item is-none">
+            <div class="day-entry-item">
               <span class="day-entry-label">막힌 것</span>
-              <div class="day-entry-text"></div>
+              <div class="day-entry-text">없음</div>
             </div>
-            <div class="day-entry-item is-none">
+            <div class="day-entry-item">
               <span class="day-entry-label">물어볼 것</span>
-              <div class="day-entry-text"></div>
+              <div class="day-entry-text">없음</div>
             </div>
           </div>
         </article>
@@ -1483,6 +1490,28 @@
           </a>
         </li>
       </ul>
+      </section>
+
+      <section class="section tab-panel" id="panel-retro" role="tabpanel" aria-labelledby="tab-retro" hidden>
+      <div class="section-head">
+        <span class="num">6</span>
+        <h2 id="retro">일주일 회고</h2>
+      </div>
+
+      <div class="day-entry-grid">
+        <div class="day-entry-item">
+          <span class="day-entry-label">처음 계획과 결과의 차이</span>
+          <div class="day-entry-text">상업화 수준의 가독성 좋은 카드뉴스디자인의 결과물을 기대했으나, 시간의 제약이 있어 최소한의 도식화만 진행해 카드뉴스를 만들었다.</div>
+        </div>
+        <div class="day-entry-item">
+          <span class="day-entry-label">남은 한계</span>
+          <div class="day-entry-text">핵심키워드를 부분적으로 놓치는 내용 요약 기능이 아쉬웠다.</div>
+        </div>
+        <div class="day-entry-item is-wide">
+          <span class="day-entry-label">2주차에 가져갈 것</span>
+          <div class="day-entry-text">AI가 요약한 데이터에 대한 교차검증 고도화</div>
+        </div>
+      </div>
       </section>
 
     </div>
